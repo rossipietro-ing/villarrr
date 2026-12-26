@@ -1,5 +1,5 @@
 // Fa funzionare l'app senza internet. Con la rete prende sempre la versione nuova.
-const CACHE = 'villarrr-1c85ea05';
+const CACHE = 'villarrr-2c2beed6';
 const FILES = ['./', 'index.html', 'fonts.css', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
   'fonts/marcellus-latin-400-normal.woff2', 'fonts/nunito-latin-400-normal.woff2', 'fonts/nunito-latin-600-normal.woff2', 'fonts/nunito-latin-700-normal.woff2', 'fonts/nunito-latin-800-normal.woff2'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));

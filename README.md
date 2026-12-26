@@ -15,8 +15,8 @@ Nessun dato è contenuto in questi file: prenotazioni, documenti, prezzi e numer
 ## Installarla su Android
 
 1. Apri l'indirizzo con Chrome.
-2. Premi "Installa" nella pagina Oggi, oppure menu ⋮ e "Aggiungi a schermata Home".
-3. Alla prima apertura l'app fa una configurazione guidata: si può partire da zero o caricare un backup già preparato.
+2. Premi "Installa l'app", oppure menu ⋮ e "Aggiungi a schermata Home". Poi apri l'app dall'icona.
+3. Alla prima apertura dall'icona l'app fa una configurazione guidata: si può partire da zero o caricare un backup già preparato.
 
 ## Aggiornarla
 
