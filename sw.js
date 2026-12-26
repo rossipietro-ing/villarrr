@@ -1,10 +1,16 @@
 // Fa funzionare l'app senza internet. Con la rete prende sempre la versione nuova.
-const CACHE = 'villarrr-2c2beed6';
+const CACHE = 'villarrr-b3a2a45a';
 const FILES = ['./', 'index.html', 'fonts.css', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
   'fonts/marcellus-latin-400-normal.woff2', 'fonts/nunito-latin-400-normal.woff2', 'fonts/nunito-latin-600-normal.woff2', 'fonts/nunito-latin-700-normal.woff2', 'fonts/nunito-latin-800-normal.woff2'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys()
-  .then(k => Promise.all(k.filter(x => x.startsWith('villarrr-') && x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));
+  .then(async k => {
+    const old = k.filter(x => x.startsWith('villarrr-') && x !== CACHE);
+    await Promise.all(old.map(x => caches.delete(x)));
+    await self.clients.claim();
+    // le prime due versioni non sapevano ricaricarsi da sole; senza await, o la pagina aspetterebbe se stessa
+    if (old.some(x => ['villarrr-1c85ea05', 'villarrr-2c2beed6'].includes(x))) for (const c of await self.clients.matchAll({type: 'window'})) c.navigate(c.url).catch(() => {});
+  })));
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin) return;
